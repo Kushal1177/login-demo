@@ -1,44 +1,78 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Login Demo</title>
-    <style>
-        body {
-            font-family: Arial;
-            background: #f0f2f5;
-            text-align: center;
-            padding-top: 100px;
-        }
-        .box {
-            background: white;
-            padding: 25px;
-            width: 300px;
-            margin: auto;
-            border-radius: 10px;
-        }
-        input, button {
-            width: 100%;
-            padding: 12px;
-            margin: 8px 0;
-            box-sizing: border-box;
-        }
-        button {
-            background: #1877f2;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-    </style>
+<title>There is Something funny, Enter here</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f0f2f5;
+    text-align: center;
+    padding: 70px 15px;
+}
+.box {
+    background: white;
+    padding: 25px;
+    max-width: 330px;
+    margin: auto;
+    border-radius: 12px;
+}
+input, button {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0;
+    box-sizing: border-box;
+}
+button {
+    background: #1877f2;
+    color: white;
+    border: 0;
+    cursor: pointer;
+}
+#result {
+    margin-top: 15px;
+    color: green;
+}
+</style>
 </head>
 <body>
-    <div class="box">
-        <h2>Login Demo</h2>
-        <p>Cybersecurity Practice Page</p>
-        <input type="text" placeholder="Demo username">
-        <input type="password" placeholder="Demo password">
-        <button onclick="alert('This is a demo. No data was collected.')">
-            Login
-        </button>
-    </div>
+
+<div class="box">
+<h2>Login Demo</h2>
+<p>Cybersecurity Practice Only</p>
+<p>Do not enter real credentials.</p>
+
+<input id="username" placeholder="Dummy username">
+<input id="password" type="password"
+placeholder="Dummy password">
+
+<button onclick="testLogin()">Test Login</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function testLogin() {
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    if (!username || !password) {
+        document.getElementById("result").innerText =
+            "Enter dummy test credentials.";
+        return;
+    }
+
+    document.getElementById("result").innerText =
+        "Demo successful! No credentials were saved.";
+
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+}
+</script>
+
 </body>
 </html>
+
